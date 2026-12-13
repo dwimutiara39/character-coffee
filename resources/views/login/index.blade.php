@@ -61,7 +61,7 @@
             <!-- Branding Content -->
             <div class="relative z-10 p-12 text-center text-white max-w-lg">
                 <div class="mb-8 flex justify-center">
-                    @if ($setting->logo)
+                    @if ($setting?->logo)
                         <img src="{{ asset('storage/' . $setting->logo) }}" alt="Logo" class="h-24 drop-shadow-2xl">
                     @else
                         <div
