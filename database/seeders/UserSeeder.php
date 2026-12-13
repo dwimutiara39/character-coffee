@@ -32,6 +32,12 @@ class UserSeeder extends Seeder
                 'role' => 'barista',
                 'is_active' => true,
             ],
+            [
+                'name' => 'Pelanggan Character Coffee',
+                'email' => 'customer@charactercoffee.com',
+                'role' => 'customer',
+                'is_active' => true,
+            ],
         ];
 
         foreach ($users as $user) {

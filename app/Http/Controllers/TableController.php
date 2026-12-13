@@ -66,17 +66,17 @@ class TableController extends Controller
         $table = CafeTable::where('qr_code_token', $token)->first();
 
         if (! $table) {
-            return response()->json(['message' => 'QR Code meja tidak valid'], 404);
+            abort(404, 'QR Code meja tidak valid');
         }
 
-        return response()->json([
+        return view('qr.menu', [
+            'title' => 'Menu ' . $table->table_number,
             'table' => $table,
-            'order_type' => 'dine_in',
             'categories' => Category::with(['products' => fn ($q) => $q->where('is_available', true)])
                 ->where('is_active', true)
                 ->orderBy('sort_order')
                 ->get(),
-            'modifier_groups' => ModifierGroup::with(['modifiers' => fn ($q) => $q->where('is_available', true)])->get(),
+            'modifierGroups' => ModifierGroup::with(['modifiers' => fn ($q) => $q->where('is_available', true)])->get(),
         ]);
     }
 }
