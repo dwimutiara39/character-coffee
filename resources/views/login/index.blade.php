@@ -7,7 +7,7 @@
     <title>{{ $setting->app_name ?? 'App' }} | {{ $title ?? 'Login' }}</title>
 
     <!-- Favicon -->
-    <link href="{{ $setting->logo ? asset('storage/' . $setting->logo) : asset('niceadmin/img/laravel.png') }}"
+    <link href="{{ $setting?->logo ? asset('storage/' . $setting->logo) : asset('niceadmin/img/laravel.png') }}"
         rel="icon">
 
     <!-- Tailwind CSS CDN -->
