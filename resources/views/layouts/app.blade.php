@@ -299,6 +299,7 @@
                 </a>
             </li>
 
+            @if (Auth::user()->role !== 'customer')
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('barista.*') ? '' : 'collapsed' }}"
                     href="{{ route('barista.index') }}">
@@ -306,6 +307,7 @@
                     <span>Layar Barista</span>
                 </a>
             </li>
+            @endif
 
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('orders.*') ? '' : 'collapsed' }}"
@@ -331,6 +333,7 @@
                 </a>
             </li>
 
+            @if (Auth::user()->role !== 'customer')
             <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('tables.*') ? '' : 'collapsed' }}"
                     href="{{ route('tables.index') }}">
@@ -362,6 +365,7 @@
                     <span>Setting</span>
                 </a>
             </li>
+            @endif
 
             @if (Auth::user()->role == 'admin')
                 <li class="nav-item">
