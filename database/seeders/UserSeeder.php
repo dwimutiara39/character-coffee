@@ -15,14 +15,22 @@ class UserSeeder extends Seeder
     {
         $users = [
             [
-                'name' => 'Tamus Tahir',
-                'email' => 'tamus@gmail.com',
-                'role' => 'Superadmin',
+                'name' => 'Admin Character Coffee',
+                'email' => 'admin@charactercoffee.com',
+                'role' => 'admin',
+                'is_active' => true,
             ],
             [
-                'name' => 'Joh Doe',
-                'email' => 'admin@gmail.com',
-                'role' => 'Admin',
+                'name' => 'Cashier Character Coffee',
+                'email' => 'cashier@charactercoffee.com',
+                'role' => 'cashier',
+                'is_active' => true,
+            ],
+            [
+                'name' => 'Barista Character Coffee',
+                'email' => 'barista@charactercoffee.com',
+                'role' => 'barista',
+                'is_active' => true,
             ],
         ];
 
@@ -35,6 +43,7 @@ class UserSeeder extends Seeder
                 'name' => $user['name'],
                 'email' => $user['email'],
                 'role' => $user['role'],
+                'is_active' => $user['is_active'],
             ]);
         }
     }

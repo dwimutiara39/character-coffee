@@ -38,7 +38,8 @@ class UserController extends Controller
 
         $validate = $request->validate([
             'name' => 'required',
-            'role' => 'required',
+            'role' => 'required|in:admin,cashier,barista',
+            'is_active' => 'nullable|boolean',
             'password' => 'required|min:8',
             'passwordconfirm' => 'required|same:password',
             'email' => 'required|email|lowercase|unique:users,email',
@@ -46,6 +47,7 @@ class UserController extends Controller
         ], [
             'name.required' => 'Nama wajib diisi',
             'role.required' => 'Role wajib diisi',
+            'role.in' => 'Role harus admin, cashier, atau barista',
             'password.required' => 'Password wajib diisi',
             'password.min' => 'Password minimal 8 karakter',
             'passwordconfirm.required' => 'Konfirmasi password wajib diisi',
@@ -68,6 +70,7 @@ class UserController extends Controller
 
             $validate['password'] = bcrypt($request->password);
             $validate['email_verified_at'] = now();
+            $validate['is_active'] = $request->boolean('is_active', true);
             User::create($validate);
 
             DB::commit();
@@ -108,7 +111,8 @@ class UserController extends Controller
 
         $validate = $request->validate([
             'name' => 'required',
-            'role' => 'required',
+            'role' => 'required|in:admin,cashier,barista',
+            'is_active' => 'nullable|boolean',
             'password' => 'nullable|min:8',
             'passwordconfirm' => 'nullable|same:password',
             'email' => 'required|email|lowercase|unique:users,email,' . $user->id,
@@ -116,6 +120,7 @@ class UserController extends Controller
         ], [
             'name.required' => 'Nama wajib diisi',
             'role.required' => 'Role wajib diisi',
+            'role.in' => 'Role harus admin, cashier, atau barista',
             'password.min' => 'Password minimal 8 karakter',
             'passwordconfirm.same' => 'Konfirmasi password tidak cocok',
             'email.required' => 'Email wajib diisi',
