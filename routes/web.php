@@ -53,8 +53,42 @@ Route::middleware('auth')->group(function () {
         return view('orders.index', [
             'title' => 'Pesanan & POS',
             'orders' => \App\Models\Order::with(['table', 'cashier', 'items.product', 'items.modifiers'])->latest()->get(),
+            'products' => \App\Models\Product::where('is_available', true)->get(),
+            'tables' => \App\Models\CafeTable::orderBy('table_number')->get(),
+            'modifierGroups' => \App\Models\ModifierGroup::with(['modifiers' => fn ($q) => $q->where('is_available', true)])->get(),
         ]);
     })->name('orders.index');
+
+    Route::post('/orders', function (\Illuminate\Http\Request $request, \App\Services\OrderService $orderService) {
+        $validate = $request->validate([
+            'customer_name' => 'required|string|max:255',
+            'order_type' => 'required|in:dine_in,takeaway',
+            'table_id' => 'nullable|exists:tables,id',
+            'product_id' => 'required|exists:products,id',
+            'quantity' => 'required|integer|min:1',
+            'notes' => 'nullable|string|max:500',
+            'modifier_ids' => 'nullable|array',
+            'modifier_ids.*' => 'exists:modifiers,id',
+        ]);
+
+        $orderService->createOrder([
+            'customer_name' => $validate['customer_name'],
+            'order_type' => $validate['order_type'],
+            'table_id' => $validate['order_type'] === 'dine_in' ? ($validate['table_id'] ?? null) : null,
+            'cashier_id' => auth()->id(),
+            'status' => 'pending',
+            'items' => [
+                [
+                    'product_id' => $validate['product_id'],
+                    'quantity' => $validate['quantity'],
+                    'notes' => $validate['notes'] ?? null,
+                    'modifier_ids' => $validate['modifier_ids'] ?? [],
+                ],
+            ],
+        ]);
+
+        return back()->withSuccess('Pesanan berhasil dibuat!');
+    })->name('orders.store');
 
     Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
 
