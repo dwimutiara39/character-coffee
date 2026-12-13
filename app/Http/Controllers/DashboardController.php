@@ -12,14 +12,16 @@ class DashboardController extends Controller
     public function index()
     {
         $totalUsers = \App\Models\User::count();
-        $superadminCount = \App\Models\User::where('role', 'Superadmin')->count();
-        $adminCount = \App\Models\User::where('role', 'Admin')->count();
+        $adminCount = \App\Models\User::where('role', 'admin')->count();
+        $cashierCount = \App\Models\User::where('role', 'cashier')->count();
+        $baristaCount = \App\Models\User::where('role', 'barista')->count();
 
         return view('dashboard.index', [
             'title' => 'Dashboard',
             'totalUsers' => $totalUsers,
-            'superadminCount' => $superadminCount,
             'adminCount' => $adminCount,
+            'cashierCount' => $cashierCount,
+            'baristaCount' => $baristaCount,
         ]);
     }
 

@@ -19,6 +19,11 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             SettingSeeder::class,
             MenuSeeder::class,
+            TableSeeder::class,
+            OrderSeeder::class,
+            PaymentSeeder::class,
+            InventorySeeder::class,
+            PromoSeeder::class,
         ]);
     }
 }

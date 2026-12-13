@@ -57,8 +57,8 @@
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <p class="text-muted mb-1 small">Superadmin</p>
-                            <h2 class="fw-bold mb-0">{{ $superadminCount }}</h2>
+                            <p class="text-muted mb-1 small">Admin</p>
+                            <h2 class="fw-bold mb-0">{{ $adminCount }}</h2>
                         </div>
                         <div class="bg-success bg-opacity-10 rounded-circle p-3">
                             <i class='bx bx-shield fs-2 text-success'></i>
@@ -79,8 +79,8 @@
                 <div class="card-body p-4">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <p class="text-muted mb-1 small">Admin</p>
-                            <h2 class="fw-bold mb-0">{{ $adminCount }}</h2>
+                            <p class="text-muted mb-1 small">Cashier / Barista</p>
+                            <h2 class="fw-bold mb-0">{{ $cashierCount }} / {{ $baristaCount }}</h2>
                         </div>
                         <div class="bg-info bg-opacity-10 rounded-circle p-3">
                             <i class='bx bx-user-check fs-2 text-info'></i>

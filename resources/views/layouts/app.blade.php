@@ -40,11 +40,11 @@
     <style>
         :root {
             /* ====== UBAH WARNA TEMA DI SINI ====== */
-            --theme-bg: #000080;
-            --theme-hover: #020260;
+            --theme-bg: #0B4F3A;
+            --theme-hover: #073829;
             /* warna lebih gelap untuk efek hover */
             --theme-text: #ffffff;
-            --main-bg: #eeeeee;
+            --main-bg: #f4f6f4;
             /* warna background utama / halaman */
             /* ===================================== */
         }
@@ -166,6 +166,29 @@
         .select2-container .select2-selection--single .select2-selection__rendered {
             color: #212529 !important;
         }
+
+        /* === Animasi Nuansa Kopi === */
+        @keyframes coffeeSteam {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.9; }
+            50% { transform: translateY(-3px) scale(1.06); opacity: 1; }
+        }
+
+        .bx-coffee, .bx-tv, .bx-receipt {
+            transition: transform 0.25s ease;
+        }
+
+        .nav-link:hover .bx-coffee,
+        .card:hover .bx-coffee {
+            animation: coffeeSteam 1.4s ease-in-out infinite;
+        }
+
+        .card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
     </style>
 
     <!-- =======================================================
@@ -277,6 +300,62 @@
             </li>
 
             <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('barista.*') ? '' : 'collapsed' }}"
+                    href="{{ route('barista.index') }}">
+                    <i class='bx bx-coffee-togo'></i>
+                    <span>Layar Barista</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('orders.*') ? '' : 'collapsed' }}"
+                    href="{{ route('orders.index') }}">
+                    <i class='bx bx-cup'></i>
+                    <span>Pesanan & POS</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('payments.*') ? '' : 'collapsed' }}"
+                    href="{{ route('payments.index') }}">
+                    <i class='bx bx-credit-card'></i>
+                    <span>Pembayaran</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('menu.*') ? '' : 'collapsed' }}"
+                    href="{{ route('menu.index') }}">
+                    <i class='bx bx-coffee'></i>
+                    <span>Menu & Kategori</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('tables.*') ? '' : 'collapsed' }}"
+                    href="{{ route('tables.index') }}">
+                    <i class='bx bx-drink'></i>
+                    <span>Meja & QR Code</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('inventory.*') ? '' : 'collapsed' }}"
+                    href="{{ route('inventory.index') }}">
+                    <i class='bx bx-bowl-hot'></i>
+                    <span>Inventaris & Resep</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link {{ request()->routeIs('reports.*') ? '' : 'collapsed' }}"
+                    href="{{ route('reports.index') }}">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <span>Promo & Laporan</span>
+                </a>
+            </li>
+
+            <li class="nav-item">
                 <a class="nav-link {{ request()->routeIs('setting.*') ? '' : 'collapsed' }}"
                     href="{{ route('setting.index') }}">
                     <i class='bx bx-cog'></i>
@@ -284,7 +363,7 @@
                 </a>
             </li>
 
-            @if (Auth::user()->role == 'Superadmin')
+            @if (Auth::user()->role == 'admin')
                 <li class="nav-item">
                     <a class="nav-link {{ request()->routeIs('user.*') ? '' : 'collapsed' }}"
                         href="{{ route('user.index') }}">
